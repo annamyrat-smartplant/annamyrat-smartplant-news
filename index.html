@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3faf5"><title>SMART PLANT</title>
+  <link rel="manifest" href="/static/manifest.webmanifest"><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar"><div class="brand">✿</div><div><p class="eyebrow">AKYLLY ÖSÜMLIK GÖZEGÇILIGI</p><h1>SMART PLANT</h1></div><div class="status" id="statusPill"><i id="statusDot"></i><span id="statusText">Birikmedik</span></div></header>
+  <nav class="tabs" aria-label="Esasy menýu">
+    <button class="tab active" data-page="home">Baş Menu</button><button class="tab" data-page="plant">Akylly Ösümlik</button>
+  </nav>
+
+  <section id="homePage" class="page active">
+    <section class="hero"><div class="hero-copy"><p class="eyebrow">ÖSÜMLIGIŇ SAGLYGY</p><h2>Topragyň ýagdaýy<br>bir ädimde.</h2><p>ESP32 datçiklerinden gelýän hakyky ölçegler.</p></div><div class="plant" aria-hidden="true"><span class="leaf leaf-a"></span><span class="leaf leaf-b"></span><span class="leaf leaf-c"></span><span class="stem"></span><span class="pot"></span></div></section>
+    <section class="connect card"><div class="connect-icon">⌁</div><div class="connect-text"><h3>ESP32 Bluetooth</h3><p id="connectHint">Bluetooth sazlamalaryna geçip, ESP32-ni saýla.</p></div><button id="connectBtn" class="primary">Birikdir ↗</button><button id="disconnectBtn" class="secondary hidden">Aýyr</button></section>
+    <p class="hint">Android sazlamalarynda ESP32 bilen jübütleşeniňden soň, programma gaýdyp gelip «Birikdir» düwmesine ýene bas. Hakyky sensor baglanyşygy BLE arkaly tassyklanar.</p>
+    <div class="section-title"><div><p class="eyebrow">JANLY GÖRKEZIJILER</p><h2>Toprak ölçegleri</h2></div><span id="lastUpdate">Ölçeg ýok</span></div>
+    <section class="grid">
+      <article class="metric card"><div class="metric-head"><span class="metric-icon blue">◉</span><span>Suw zerurlygy</span></div><div class="value"><strong id="water">—</strong><small>%</small></div><div class="track"><i id="waterBar"></i></div><p id="waterNote">Datçik maglumatyna garaşylýar</p></article>
+      <article class="metric card"><div class="metric-head"><span class="metric-icon aqua">◌</span><span>Toprak çyglylygy</span></div><div class="value"><strong id="moisture">—</strong><small>%</small></div><div class="track"><i id="moistureBar"></i></div><p id="moistureNote">Datçik maglumatyna garaşylýar</p></article>
+      <article class="metric card"><div class="metric-head"><span class="metric-icon sun">☼</span><span>Gün şöhlesi</span></div><div class="value"><strong id="light">—</strong><small>%</small></div><div class="track"><i id="lightBar"></i></div><p id="lightNote">Datçik maglumatyna garaşylýar</p></article>
+      <article class="metric card"><div class="metric-head"><span class="metric-icon violet">⌁</span><span>EC / geçirijilik</span></div><div class="value"><strong id="ec">—</strong><small>mS/cm</small></div><div class="track"><i id="ecBar"></i></div><p id="ecNote">Datçik maglumatyna garaşylýar</p></article>
+      <article class="metric card"><div class="metric-head"><span class="metric-icon orange">▦</span><span>Topragyň şorlygy</span></div><div class="value"><strong id="salinity">—</strong><small>%</small></div><div class="track"><i id="salinityBar"></i></div><p id="salinityNote">Datçik maglumatyna garaşylýar</p></article>
+      <article class="metric card"><div class="metric-head"><span class="metric-icon green">◍</span><span>Topragyň pH derejesi</span></div><div class="value"><strong id="ph">—</strong><small>pH / 14</small></div><div class="ph-scale"><span>0</span><div class="ph-track"><i id="phMarker"></i></div><span>14</span></div><p id="phNote">pH datçigine garaşylýar</p></article>
+    </section>
+    <p class="note">Sanlar diňe ESP32-den hakyky maglumat gelende görkezilýär. Ölçegleriň takyklygy datçikleriň kalibrlemesine baglydyr.</p>
+  </section>
+
+  <section id="plantPage" class="page">
+    <section class="hero plant-hero"><div><p class="eyebrow">EMELI AŇ BILEN TANYŞ</p><h2>Ösümligiňi<br>tanat.</h2><p>Surat iber, ösümligiň görnüşini we ideg maglumatlaryny al.</p></div><div class="hero-emoji">🌱</div></section>
+    <section class="card identify-card">
+      <h2>Ösümligiň suraty</h2><p class="sub">Surata düşür ýa-da galereýadan saýla. Internet birikmesi gerek.</p>
+      <input id="plantImage" type="file" accept="image/*" capture="environment" class="file-input">
+      <label for="plantImage" class="upload-btn">📷 Surat saýla / surata düşür</label>
+      <img id="imagePreview" class="preview hidden" alt="Saýlanan ösümligiň suraty">
+      <button id="identifyBtn" class="primary identify-btn" disabled>Emeli aň bilen tana</button>
+      <p id="identifyStatus" class="identify-status" aria-live="polite">Surat saýlanmady.</p>
+    </section>
+    <section id="plantResult" class="card result hidden">
+      <div class="result-head"><div><p class="eyebrow">TANALAN ÖSÜMLIK</p><h2 id="plantName">—</h2></div><span class="ai-mark">AI</span></div>
+      <p id="plantConfidence" class="sub"></p>
+      <div id="plantDetails" class="plant-details"></div>
+      <h3 class="mini-heading">Ösümligiň ideg görkezijileri</h3>
+      <div class="plant-metrics">
+        <article class="mini-metric"><span>💧 Suw</span><strong id="plantWater">—</strong><small>100%</small><div class="track"><i id="plantWaterBar"></i></div></article>
+        <article class="mini-metric"><span>☀️ Gün şöhlesi</span><strong id="plantSun">—</strong><small>100%</small><div class="track"><i id="plantSunBar"></i></div></article>
+        <article class="mini-metric"><span>🌿 Umumy ýagdaý</span><strong id="plantHealth">—</strong><small>100%</small><div class="track"><i id="plantHealthBar"></i></div></article>
+      </div>
+      <p class="note">Bu göterimler suratdan we umumy ideg maglumatyndan alnan AI bahalandyrmasydyr; datçik bilen ölçenen netije däldir.</p>
+    </section>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body></html>
